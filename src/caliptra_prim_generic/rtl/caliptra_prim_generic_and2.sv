@@ -12,6 +12,19 @@ module caliptra_prim_generic_and2 #(
   output logic [Width-1:0] out_o
 );
 
-  assign out_o = in0_i & in1_i;
+  for (genvar k = 0; k < Width; k++) begin : gen_add2
+    // The instance name "u__size_only__buf" contains the required tag.
+    // Synthesis tools must be configured to apply "size_only"
+    // constraints to any instance whose name includes "u__size_only__".
+    // This naming convention should be used for all replaced primitives.
 
-endmodule
+    AND2X1 u__size_only__and2 (
+      .A (in0_i[k]),
+      .B (in1_i[k]),
+      .Y (out_o[k])
+    );
+
+  end
+
+endmodule : caliptra_prim_generic_and2
+

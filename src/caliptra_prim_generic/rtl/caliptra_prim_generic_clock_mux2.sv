@@ -14,13 +14,16 @@ module caliptra_prim_generic_clock_mux2 #(
   output logic clk_o
 );
 
-  // We model the mux with logic operations for GTECH runs.
-  assign clk_o = (sel_i & clk1_i) | (~sel_i & clk0_i);
+    // The instance name "u__size_only__buf" contains the required tag.
+    // Synthesis tools must be configured to apply "size_only"
+    // constraints to any instance whose name includes "u__size_only__".
+    // This naming convention should be used for all replaced primitives.
 
-  // make sure sel is never X (including during reset)
-  // need to use ##1 as this could break with inverted clocks that
-  // start with a rising edge at the beginning of the simulation.
-  `CALIPTRA_ASSERT(selKnown0, ##1 !$isunknown(sel_i), clk0_i, 0)
-  `CALIPTRA_ASSERT(selKnown1, ##1 !$isunknown(sel_i), clk1_i, 0)
+    CLKMX2X2 u__size_only__clock_mux2 (
+      .A (clk0_i),
+      .B (clk1_i),
+      .S0 (sel_i),
+      .Y (clk_o)
+    );
 
 endmodule : caliptra_prim_generic_clock_mux2

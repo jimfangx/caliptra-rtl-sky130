@@ -14,12 +14,16 @@ module caliptra_prim_generic_flop #(
   output logic [Width-1:0] q_o
 );
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) begin
-      q_o <= ResetValue;
-    end else begin
-      q_o <= d_i;
-    end
-  end
+ for (genvar k = 0; k < Width; k++) begin : gen_flop
+  // Async active-low reset to 0
+  DFFRX1 u__size_only__flop (
+    .RN (rst_ni),   // active-low reset
+    .CK (clk_i),    // clock
+    .D  (d_i[k]),
+    .Q  (q_o[k]),
+    .QN ()          // unused
+  );
+end
 
-endmodule
+
+endmodule : caliptra_prim_generic_flop

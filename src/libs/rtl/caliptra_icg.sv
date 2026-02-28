@@ -19,17 +19,31 @@
         input logic en,
         output clk_cg
     );
-        logic en_lat;
-    
-        //Latch disable for both clk and soc_ifc clk
-        always_latch begin
-            if(!clk) begin
-                en_lat = en;
-            end
-        end
-         
-        //Gate clk
-        assign clk_cg = clk && en_lat;
-    
+        ICGX1 u_gater_CALIPTRA_ICG (
+            .E (en),
+            .CK (clk),
+            .ECK (clk_cg)
+        );
     endmodule
 `endif
+
+// `ifndef TECH_SPECIFIC_ICG
+//     module `CALIPTRA_ICG (
+//         input logic clk,
+//         input logic en,
+//         output clk_cg
+//     );
+//         logic en_lat;
+    
+//         //Latch disable for both clk and soc_ifc clk
+//         always_latch begin
+//             if(!clk) begin
+//                 en_lat = en;
+//             end
+//         end
+         
+//         //Gate clk
+//         assign clk_cg = clk && en_lat;
+    
+//     endmodule
+// `endif

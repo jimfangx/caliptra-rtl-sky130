@@ -11,8 +11,16 @@ module caliptra_prim_generic_buf #(
   output logic [Width-1:0] out_o
 );
 
-  logic [Width-1:0] inv;
-  assign inv = ~in_i;
-  assign out_o = ~inv;
+ for (genvar k = 0; k < Width; k++) begin : gen_bufs
+    // The instance name "u__size_only__buf" contains the required tag.
+    // Synthesis tools must be configured to apply "size_only"
+    // constraints to any instance whose name includes "u__size_only__".
+    // This naming convention should be used for all replaced primitives.
 
-endmodule
+    BUFX2 u__size_only__buf (
+      .A (in_i[k]),
+      .Y (out_o[k])
+    );
+  end
+
+endmodule : caliptra_prim_generic_buf
